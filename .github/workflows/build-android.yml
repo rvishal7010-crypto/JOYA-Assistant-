@@ -34,14 +34,16 @@ jobs:
           PROJECT_DIR=$(find source -name settings.gradle.kts -printf '%h\n' | head -n 1)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
+      
       - name: Fix Java target
         run: |
           cat >> "$PROJECT_DIR/app/build.gradle.kts" <<'EOF'
-          tasks.withType<JavaCompile>().configureEach {
+          tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
               sourceCompatibility = "17"
               targetCompatibility = "17"
           }
           EOF
+
 
 
       - name: Build APK
