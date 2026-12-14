@@ -36,7 +36,13 @@ jobs:
 
       - name: Fix Java target
         run: |
-          sed -i 's/VERSION_1_8/VERSION_17/g' "$PROJECT_DIR/app/build.gradle.kts"
+          cat >> "$PROJECT_DIR/app/build.gradle.kts" <<'EOF'
+          tasks.withType<JavaCompile>().configureEach {
+              sourceCompatibility = "17"
+              targetCompatibility = "17"
+          }
+          EOF
+
 
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" assembleDebug
